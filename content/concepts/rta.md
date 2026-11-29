@@ -12,7 +12,7 @@ tags:
   - "Vedas"
   - "Upanishads"
 ---
-*Rita* is the Vedic idea of the order that governs the universe. The movement of the sun, the flow of rivers, the cycle of seasons, proper ritual and right conduct are all understood to follow it.
+Rita is the Vedic idea of the order that governs the universe. The movement of the sun, the flow of rivers, the cycle of seasons, proper ritual and right conduct are all understood to follow it.
 
 ---
 

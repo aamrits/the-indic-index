@@ -86,5 +86,3 @@ Gathered on the field of dharma, at Kurukshetra, eager to fight, what did my son
 ## Footnotes
 
 - *Niti*: Wise conduct and policy.
-
-- *"My sons"*: The wording of the verse is often read as showing his partiality.

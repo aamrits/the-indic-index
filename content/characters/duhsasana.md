@@ -74,4 +74,4 @@ On the seventeenth day, *Bhima* overpowered him, tore open his chest and drank h
 
 - *Kauravas*: Usually the sons of Dhritarashtra.
 
-- *Critical edition*: The text of the Mahabharata prepared by the Bhandarkar Oriental Research Institute.
+

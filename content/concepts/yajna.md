@@ -69,12 +69,6 @@ The *Pancha Maha Yajnas* are the daily duties of a householder.
 
 ---
 
-## Related Terms
-
-*Agni*, *Dharma*, *Karma*, *Rita*, *Tapas*
-
----
-
 ## Words of Wisdom
 
 > अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्।  

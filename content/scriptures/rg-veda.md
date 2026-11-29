@@ -70,7 +70,7 @@ The family books are linked with Gritsamada, Vishvamitra, Vamadeva, Atri, Bharad
 
 ## Related Terms
 
-*Shruti*, *Rita*, *Yajna*, *Purusha*
+*Shruti*, *Yajna*, *Purusha*
 
 ---
 

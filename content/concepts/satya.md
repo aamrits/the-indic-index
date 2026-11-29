@@ -20,7 +20,7 @@ tags:
 
 ## Meaning and Development
 
-The word comes from *sat*, "that which is". The *Rig Veda* links truth with *Rita*, the cosmic order, and says the earth is upheld by truth (10.85.1). In the *Upanishads*, truth also becomes a name for *Brahman*.
+The word comes from *sat*, "that which is". The *Rig Veda* links truth with Rita, the cosmic order, and says the earth is upheld by truth (10.85.1). In the *Upanishads*, truth also becomes a name for *Brahman*.
 
 ---
 
@@ -64,12 +64,6 @@ The word comes from *sat*, "that which is". The *Rig Veda* links truth with *Rit
 - *Harishchandra*: He gave up kingdom and family comforts rather than break his word.
 
 - *Rama*: He went to the forest to honour his father's promise.
-
----
-
-## Related Terms
-
-*Rita*, *Dharma*, *Brahman*, *Tapas*
 
 ---
 

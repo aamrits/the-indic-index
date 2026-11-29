@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   },
   description:
     "An interactive exploration of Indic personalities, scriptures, and philosophical wisdom.",
+  icons: {
+    icon: { url: "/diya.svg", type: "image/svg+xml" },
+  },
 };
 
 const themeInitScript = `
@@ -47,7 +50,15 @@ export default function RootLayout({
                 Basics of Indian Scriptures
               </span>
             </div>
-            <ThemeToggle />
+            <div className="flex items-center gap-4">
+              <Link
+                href="/glossary"
+                className="text-sm font-medium tracking-wider text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+              >
+                Glossary
+              </Link>
+              <ThemeToggle />
+            </div>
           </header>
 
           <main className="flex min-h-0 flex-1 flex-col py-4">{children}</main>
