@@ -1,7 +1,7 @@
 ---
 title: "Krishna"
 slug: "krsna"
-category: "character"
+category: "king"
 description: "Parthasarathi, the charioteer of Partha (Arjuna)"
 name: "Kṛṣṇa"
 pronunciation: "Krish-na"

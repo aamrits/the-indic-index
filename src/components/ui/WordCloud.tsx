@@ -147,8 +147,8 @@ export function WordCloud({ terms }: WordCloudProps) {
   );
 
   return (
-    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-between">
-      <div className="relative flex min-h-0 w-full max-w-[1100px] flex-1 items-center justify-center">
+    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-between gap-4">
+      <div className="relative flex min-h-0 w-full max-w-[1100px] flex-1 items-center justify-center py-2">
         <svg
           viewBox={`0 0 ${CANVAS_WIDTH} ${CANVAS_HEIGHT}`}
           preserveAspectRatio="xMidYMid meet"
