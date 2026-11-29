@@ -34,10 +34,13 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3027",
-    "build": "vite build",
-    "start": "vinext start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
-  }
+  "dev": "vite dev --port 3027",
+  "build": "vite build",
+  "build:vercel": "NITRO_PRESET=vercel vite build",
+  "build:node": "NITRO_PRESET=node vite build",
+  "start": "vinext start",
+  "start:node": "PORT=3027 node .output/server/index.mjs",
+  "lint": "eslint .",
+  "typecheck": "tsc --noEmit"
+}
 }
