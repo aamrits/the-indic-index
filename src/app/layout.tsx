@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
-import "./globals.css";
+import "@/assets/globals.css";
 
 export const metadata: Metadata = {
   title: {

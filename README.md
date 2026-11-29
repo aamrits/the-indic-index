@@ -4,6 +4,8 @@ An interactive, editorial reference for exploring basic of Indian scriptures and
 
 ![The Indic Index — Word Cloud Preview](docs/preview.jpg)
 
+**Website Link:** [The Indic Index](https://the-indic-index.vercel.app/)
+
 ---
 
 ## Why It Exists
