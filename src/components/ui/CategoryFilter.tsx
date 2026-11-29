@@ -16,13 +16,22 @@ const FILTERS: ReadonlyArray<{ value: FilterOption; label: string }> = [
 interface CategoryFilterProps {
   active: FilterOption;
   onChange: (filter: FilterOption) => void;
+  scrollable?: boolean;
 }
 
-export function CategoryFilter({ active, onChange }: CategoryFilterProps) {
+export function CategoryFilter({
+  active,
+  onChange,
+  scrollable = false,
+}: CategoryFilterProps) {
   return (
     <nav
       aria-label="Category filter"
-      className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1"
+      className={
+        scrollable
+          ? "no-scrollbar flex w-full flex-nowrap items-center gap-1.5 overflow-x-auto py-0.5"
+          : "inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1"
+      }
     >
       {FILTERS.map((filter) => {
         const isActive = active === filter.value;
@@ -32,10 +41,12 @@ export function CategoryFilter({ active, onChange }: CategoryFilterProps) {
             type="button"
             onClick={() => onChange(filter.value)}
             aria-pressed={isActive}
-            className={`cursor-pointer rounded-full px-4 py-1 text-sm font-medium tracking-wide transition-all duration-200 ${
+            className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium tracking-wide transition-all duration-200 ${
               isActive
                 ? "bg-[var(--foreground)] text-[var(--background)] shadow-xs"
-                : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                : scrollable
+                  ? "border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--foreground)]"
+                  : "text-[var(--muted)] hover:text-[var(--foreground)]"
             }`}
           >
             {filter.label}

@@ -11,14 +11,14 @@
   --accent: #8c3b1a;
 
   /* Word cloud manuscript inks (light) */
-  --cloud-ink-0: #1c1917;
-  --cloud-ink-1: #1e3a5f;
-  --cloud-ink-2: #8c3b1a;
-  --cloud-ink-3: #1b4332;
-  --cloud-ink-4: #4c1d95;
-  --cloud-ink-5: #7c4a03;
-  --cloud-ink-6: #115e59;
-  --cloud-ink-7: #334155;
+  --cloud-ink-0: #b45309;
+  --cloud-ink-1: #1d4ed8;
+  --cloud-ink-2: #c2410c;
+  --cloud-ink-3: #047857;
+  --cloud-ink-4: #7c3aed;
+  --cloud-ink-5: #be185d;
+  --cloud-ink-6: #0f766e;
+  --cloud-ink-7: #4338ca;
 
   /* Article & Indic tokens (light) */
   --italic-highlight: rgba(233, 196, 106, 0.52);
@@ -39,14 +39,14 @@
   --accent: #e9c46a;
 
   /* Word cloud luminous inks (dark) */
-  --cloud-ink-0: #f3efe6;
-  --cloud-ink-1: #e9c46a;
-  --cloud-ink-2: #f4a261;
-  --cloud-ink-3: #93c5fd;
-  --cloud-ink-4: #6ee7b7;
-  --cloud-ink-5: #c4b5fd;
-  --cloud-ink-6: #5eead4;
-  --cloud-ink-7: #cbd5e1;
+  --cloud-ink-0: #fbbf24;
+  --cloud-ink-1: #60a5fa;
+  --cloud-ink-2: #fb923c;
+  --cloud-ink-3: #34d399;
+  --cloud-ink-4: #a78bfa;
+  --cloud-ink-5: #f472b6;
+  --cloud-ink-6: #2dd4bf;
+  --cloud-ink-7: #818cf8;
 
   /* Article & Indic tokens (dark) */
   --italic-highlight: rgba(233, 196, 106, 0.26);
@@ -89,6 +89,15 @@ body {
 
 .font-devanagari {
   font-family: serif;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ---------- Article Prose ---------- */

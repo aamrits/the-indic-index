@@ -6,8 +6,12 @@ import type { FilterOption } from "@/components/ui/CategoryFilter";
 import { DesktopLayout } from "@/components/ui/DesktopLayout";
 import { MobileLayout } from "@/components/ui/MobileLayout";
 
+export interface EnrichedTerm extends CuratedTerm {
+  description?: string;
+}
+
 interface HomeExplorerProps {
-  terms: CuratedTerm[];
+  terms: EnrichedTerm[];
 }
 
 export function HomeExplorer({ terms }: HomeExplorerProps) {

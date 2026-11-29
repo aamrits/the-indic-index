@@ -97,11 +97,11 @@ export function WordCloud({ terms }: WordCloudProps) {
       const placed: PlacedSprite<TermDatum, never>[] = [];
 
       const minSize =
-        terms.length > 70 ? 13 : terms.length > 40 ? 15 : terms.length > 12 ? 24 : 34;
+        terms.length > 70 ? 17 : terms.length > 40 ? 18 : terms.length > 12 ? 24 : 34;
       const maxSize =
-        terms.length > 70 ? 42 : terms.length > 40 ? 48 : terms.length > 12 ? 66 : 76;
+        terms.length > 70 ? 40 : terms.length > 40 ? 48 : terms.length > 12 ? 66 : 76;
       const wordPadding =
-        terms.length > 70 ? 6 : terms.length > 40 ? 7 : terms.length > 12 ? 13 : 18;
+        terms.length > 70 ? 5 : terms.length > 40 ? 7 : terms.length > 12 ? 13 : 18;
 
       for (const term of sorted) {
         const fontSize = scaleFontSize(
