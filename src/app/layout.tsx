@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Script from "next/script";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "The Indic Index",
+    template: "%s | The Indic Index",
+  },
+  description:
+    "An interactive exploration of Indic personalities, scriptures, and philosophical wisdom.",
+};
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem("indic-wisdom-theme");
+    var theme = (saved === "light" || saved === "dark")
+      ? saved
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <body className="min-h-dvh antialiased">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
+        <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-8 py-4">
+          <header className="flex shrink-0 items-center justify-between border-b border-[var(--border)] pb-3">
+            <div className="flex items-baseline gap-3">
+              <Link
+                href="/"
+                className="font-display text-2xl tracking-wide text-[var(--foreground)] transition-opacity hover:opacity-80"
+              >
+                The Indic Index
+              </Link>
+              <span className="hidden text-sm tracking-wider text-[var(--muted)] sm:inline">
+                Basics of Indian Scriptures
+              </span>
+            </div>
+            <ThemeToggle />
+          </header>
+
+          <main className="flex min-h-0 flex-1 flex-col py-4">{children}</main>
+        </div>
+      </body>
+    </html>
+  );
+}

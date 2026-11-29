@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Amarante&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne+Mono&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #faf7f0;
+  --surface: #f2ece0;
+  --foreground: #1c1917;
+  --muted: #6b635b;
+  --border: #e5ddd0;
+  --accent: #8c3b1a;
+
+  /* Word cloud manuscript inks (light) */
+  --cloud-ink-0: #1c1917;
+  --cloud-ink-1: #1e3a5f;
+  --cloud-ink-2: #8c3b1a;
+  --cloud-ink-3: #1b4332;
+  --cloud-ink-4: #4c1d95;
+  --cloud-ink-5: #7c4a03;
+  --cloud-ink-6: #115e59;
+  --cloud-ink-7: #334155;
+
+  /* Article & Indic tokens (light) */
+  --italic-highlight: rgba(233, 196, 106, 0.52);
+  --highlight-bg: rgba(233, 196, 106, 0.35);
+  --sa-bg: rgba(140, 59, 26, 0.08);
+  --sa-fg: #7c2d12;
+  --iast-bg: rgba(17, 94, 89, 0.08);
+  --iast-fg: #115e59;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0d1117;
+  --surface: #161b22;
+  --foreground: #f3efe6;
+  --muted: #9ca3af;
+  --border: #262c36;
+  --accent: #e9c46a;
+
+  /* Word cloud luminous inks (dark) */
+  --cloud-ink-0: #f3efe6;
+  --cloud-ink-1: #e9c46a;
+  --cloud-ink-2: #f4a261;
+  --cloud-ink-3: #93c5fd;
+  --cloud-ink-4: #6ee7b7;
+  --cloud-ink-5: #c4b5fd;
+  --cloud-ink-6: #5eead4;
+  --cloud-ink-7: #cbd5e1;
+
+  /* Article & Indic tokens (dark) */
+  --italic-highlight: rgba(233, 196, 106, 0.26);
+  --highlight-bg: rgba(233, 196, 106, 0.2);
+  --sa-bg: rgba(244, 162, 97, 0.14);
+  --sa-fg: #fdba74;
+  --iast-bg: rgba(94, 234, 212, 0.12);
+  --iast-fg: #5eead4;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.font-display {
+  font-family: "Amarante", serif;
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-mono-accent {
+  font-family: "Syne Mono", monospace;
+}
+
+.font-devanagari {
+  font-family: serif;
+}
+
+/* ---------- Article Prose ---------- */
+
+.article-prose {
+  font-family: "Amarante", serif;
+  color: var(--foreground);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+}
+
+.article-prose h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.article-prose h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+  color: var(--foreground);
+}
+
+.article-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.article-prose em {
+  font-style: italic;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    var(--italic-highlight) 50%
+  );
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.article-prose strong {
+  font-weight: 600;
+}
+
+.article-prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+  opacity: 0.7;
+}
+
+.article-prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1.35rem;
+}
+
+.article-prose ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 1.35rem;
+}
+
+.article-prose li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.article-prose blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.35rem;
+  border-left: 2px solid var(--accent);
+  color: var(--foreground);
+}
+
+.article-prose blockquote p {
+  margin-bottom: 0.65rem;
+}
+
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 1rem;
+}
+
+.article-prose th,
+.article-prose td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-prose thead th {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.article-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.article-prose code {
+  font-family: "Syne Mono", monospace;
+  font-size: 0.88em;
+  background-color: var(--surface);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+}
+
+.article-prose .footnotes {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 1rem;
+  color: var(--muted);
+}
