@@ -21,7 +21,7 @@
   --cloud-ink-7: #4338ca;
 
   /* Article & Indic tokens (light) */
-  --italic-highlight: rgba(233, 196, 106, 0.52);
+  --italic-highlight: color-mix(in srgb, var(--cloud-ink-5) 50%, transparent);
   --highlight-bg: rgba(233, 196, 106, 0.35);
   --sa-bg: rgba(140, 59, 26, 0.08);
   --sa-fg: #7c2d12;
@@ -49,7 +49,7 @@
   --cloud-ink-7: #818cf8;
 
   /* Article & Indic tokens (dark) */
-  --italic-highlight: rgba(233, 196, 106, 0.26);
+  --italic-highlight: color-mix(in srgb, var(--cloud-ink-5) 50%, transparent);
   --highlight-bg: rgba(233, 196, 106, 0.2);
   --sa-bg: rgba(244, 162, 97, 0.14);
   --sa-fg: #fdba74;
@@ -139,8 +139,8 @@ body {
   font-style: italic;
   background: linear-gradient(
     to bottom,
-    transparent 50%,
-    var(--italic-highlight) 50%
+    transparent 85%,
+    var(--italic-highlight) 15%
   );
   padding: 0 0.15em;
   box-decoration-break: clone;

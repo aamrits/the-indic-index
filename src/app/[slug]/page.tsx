@@ -49,7 +49,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           href="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium tracking-wider text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
         >
-          ← Back to Word Cloud
+          ← Back to Indic Index
         </Link>
       </div>
 
@@ -130,7 +130,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           href="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium tracking-wider text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
         >
-          ← Back to Word Cloud
+          ← Back to Indic Index
         </Link>
       </div>
     </article>
