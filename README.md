@@ -24,7 +24,7 @@ Classical Indian literature spans thousands of years across the Vedas, Upanishad
 
 ## Technologies Used
 
-- **Framework:** Next.js App Router via [vinext](https://github.com/nicolo-ribaudo/vinext) & Vite 8
+- **Framework:** Next.js (App Router)
 - **UI & Styling:** React 19, TypeScript, Tailwind CSS v4
 - **Word Cloud:** `d3-cloud`
 - **Content & Markdown:** `gray-matter`, `react-markdown`, `remark-gfm`, `rehype-raw`, `rehype-sanitize`
@@ -33,7 +33,7 @@ Classical Indian literature spans thousands of years across the Vedas, Upanishad
 
 ## Architectural Decisions
 
-- **Runtime & Build (`vinext` + Vite 8):** Uses Next.js App Router semantics compiled by `vinext` with `prerender: { routes: "*" }` in `vite.config.ts`. All routes (`/`, `/glossary`, `/:slug`) are statically prerendered at build time.
+- **Runtime & Build (Next.js App Router):** Uses standard Next.js App Router (`next build --webpack` / `next start`) for native Vercel deployment. All routes (`/`, `/_not-found`, `/glossary`, and 100 `/:slug` pages via `generateStaticParams`) are statically generated at build time.
 
 - **`src/` Directory Layout:** All application source lives under `src/` (`src/app`, `src/components`, `src/lib`, `src/data`) with `@/*` mapped to `./src/*` in `tsconfig.json`. `content/` and `public/` remain at the repository root.
 
@@ -91,162 +91,6 @@ npm run typecheck
 npm run lint
 ```
 
----
+### Deploy to Vercel
 
-## Production build
-
-## Tech Stack
-- vinext (Next.js-compatible framework)
-- React
-- TypeScript
-- Tailwind CSS
-- Vite
-- Nitro (production deployment)
-
-### 1. Install Dependencies
-
-```bash
-npm install
-npm install nitro
-```
-
-### 2. Vite Configuration
-
-`vite.config.ts`
-
-```typescript
-import vinext from "vinext";
-import { nitro } from "nitro/vite";
-import { defineConfig } from "vite";
-
-export default defineConfig({
-  plugins: [
-    vinext({ prerender: { routes: "*" } }),
-    nitro(),
-  ],
-});
-```
-
-### 3. package.json
-
-Use the following scripts:
-
-```json
-{
-  "scripts": {
-    "dev": "vite dev --port 3027",
-    "build": "vite build",
-    "build:vercel": "NITRO_PRESET=vercel vite build",
-    "build:node": "NITRO_PRESET=node vite build",
-    "start": "vinext start",
-    "start:node": "PORT=3027 node .output/server/index.mjs",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
-  }
-}
-```
-
-### 4. Local Development
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open:
-
-http://localhost:3027
-
-Changes are reflected through the development server.
-
-### 5. Type Checking and Linting
-
-Run TypeScript checks:
-
-```bash
-npm run typecheck
-```
-
-Run ESLint:
-
-```bash
-npm run lint
-```
-
-### 6. Local Production Build
-
-Create a production build for Node.js:
-
-```bash
-npm run build:node
-```
-
-This generates the Nitro production output in:
-
-```text
-.output/
-```
-
-Start the production server:
-
-```bash
-npm run start:node
-```
-
-Open:
-
-http://localhost:3027
-
-### 7. Deploy to Vercel
-
-##### Vercel Project Settings
-
-| Setting | Value |
-|---|---|
-| Framework Preset | Other |
-| Root Directory | . |
-| Install Command | npm install |
-| Build Command | npm run build:vercel |
-| Output Directory | .output |
-
-### Production Build
-
-Vercel executes:
-
-```bash
-npm install
-npm run build:vercel
-```
-
-The build generates the Nitro output in `.output/`, which Vercel deploys.
-
-## 8. Deployment Workflow
-
-1. Develop locally using `npm run dev`.
-2. Run `npm run typecheck`.
-3. Run `npm run lint`.
-4. Test the production build locally:
-
-   ```bash
-   npm run build:node
-   npm run start:node
-   ```
-
-5. Commit and push changes to GitHub.
-6. Vercel automatically builds and deploys the repository.
-
-## Important
-
-- Do not use `vinext start` to run the Nitro production build.
-- `vinext start` expects the standard vinext build output.
-- For Nitro's Node.js output, use:
-
-  ```bash
-  node .output/server/index.mjs
-  ```
-
-- Local production testing uses the `node` Nitro preset.
-- Vercel deployment uses the `vercel` Nitro preset.
-- The development server runs on port 3027.
-- Local Nitro production server runs on port 3027.
+Deploy directly with Vercel's default **Next.js** framework preset (`npm install` / `npm run build`).
