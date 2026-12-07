@@ -5,6 +5,7 @@ import type { CuratedTerm } from "@/data/terms";
 import type { FilterOption } from "@/components/ui/CategoryFilter";
 import { DesktopLayout } from "@/components/ui/DesktopLayout";
 import { MobileLayout } from "@/components/ui/MobileLayout";
+import { ShlokaLoader } from "@/components/ui/ShlokaLoader";
 
 export interface EnrichedTerm extends CuratedTerm {
   description?: string;
@@ -24,6 +25,8 @@ export function HomeExplorer({ terms }: HomeExplorerProps) {
 
   return (
     <>
+      <ShlokaLoader />
+
       <div className="flex w-full flex-1 flex-col md:hidden">
         <MobileLayout
           terms={terms}

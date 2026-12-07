@@ -235,3 +235,40 @@ body {
   font-size: 1rem;
   color: var(--muted);
 }
+
+@keyframes shloka-spark-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-140px) translateX(var(--spark-drift, 16px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.shloka-spark {
+  animation: shloka-spark-float var(--spark-duration, 5s) ease-in-out
+    var(--spark-delay, 0s) infinite;
+}
+
+@keyframes shloka-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.shloka-cursor {
+  animation: shloka-cursor-blink 0.9s steps(1, end) infinite;
+}
