@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
+import { IntroRouteGuard } from "@/components/layout/IntroRouteGuard";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import "@/assets/globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
+        <IntroRouteGuard />
         <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-8 py-4">
           <header className="flex shrink-0 items-center justify-between border-b border-[var(--border)] pb-3">
             <div className="flex items-baseline gap-3">

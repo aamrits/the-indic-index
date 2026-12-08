@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { isIntroHandled, markIntroHandled } from "@/lib/intro-state";
 
 const DEVANAGARI_LINES = [
   "ॐ",
@@ -22,7 +23,7 @@ interface SparkSpec {
 }
 
 const SPARKS: ReadonlyArray<SparkSpec> = Array.from({ length: 24 }, (_, i) => {
-  const palette = ["#ff2e93", "#fbbf24", "#39ff14", "#f472b6", "#fb923c"];
+  const palette = ["#fef08a", "#fde047", "#facc15", "#fbbf24", "#f59e0b"];
   return {
     left: `${((i * 37 + 11) % 94) + 3}%`,
     top: `${((i * 53 + 17) % 80) + 15}%`,
@@ -59,10 +60,13 @@ export function ShlokaLoader() {
   const devGraphemes = useMemo(() => splitGraphemes(DEVANAGARI_LINES), []);
   const totalCount = devGraphemes.length;
 
-  const [phase, setPhase] = useState<"typing" | "fading" | "done">("typing");
+  const [phase, setPhase] = useState<"typing" | "fading" | "done">(() =>
+    isIntroHandled() ? "done" : "typing",
+  );
   const [typedCount, setTypedCount] = useState(0);
 
   const dismiss = useCallback(() => {
+    markIntroHandled();
     setPhase("fading");
   }, []);
 
@@ -136,13 +140,13 @@ export function ShlokaLoader() {
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
-        <p className="font-devanagari whitespace-pre-line text-3xl leading-relaxed tracking-wide text-[var(--foreground)] sm:text-5xl sm:leading-relaxed">
+        <p className="font-devanagari whitespace-pre-line text-2xl leading-relaxed tracking-wide text-[var(--foreground)] sm:text-5xl sm:leading-relaxed">
           {devText}
           <NeonCursor />
         </p>
 
         <p
-          className={`font-serif-editorial mt-8 max-w-3xl text-lg leading-relaxed text-[var(--muted)] transition-opacity duration-700 sm:text-2xl sm:leading-relaxed ${isFinished ? "opacity-100" : "pointer-events-none opacity-0"
+          className={`font-serif-editorial mt-8 max-w-3xl text-lg capitalize leading-relaxed text-[var(--foreground)] transition-opacity duration-700 sm:text-2xl sm:leading-relaxed ${isFinished ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
         >
           {MEANING_TEXT}
@@ -153,7 +157,7 @@ export function ShlokaLoader() {
           onClick={dismiss}
           className="font-mono-accent mt-10 cursor-pointer rounded-full border border-[var(--border)] px-5 py-2 text-xs uppercase tracking-widest text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--foreground)]"
         >
-          Skip →
+          Home Page →
         </button>
       </div>
     </div>
