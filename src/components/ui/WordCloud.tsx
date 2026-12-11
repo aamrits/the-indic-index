@@ -21,7 +21,15 @@ interface TermDatum {
 
 const CANVAS_WIDTH = 1100;
 const CANVAS_HEIGHT = 560;
-const CLOUD_FONT = '"Cormorant Garamond", Georgia, serif';
+const CLOUD_FONT_CSS = 'var(--font-cormorant), Georgia, serif';
+
+function resolveCloudFont(): string {
+  if (typeof document === "undefined") return "Georgia, serif";
+  const resolved = getComputedStyle(document.documentElement)
+    .getPropertyValue("--font-cormorant")
+    .trim();
+  return resolved ? `${resolved}, Georgia, serif` : "Georgia, serif";
+}
 
 const CATEGORY_LABEL: Record<TermCategory, string> = {
   sage: "Sage",
@@ -87,6 +95,7 @@ export function WordCloud({ terms }: WordCloudProps) {
       }
       if (cancelled) return;
 
+      const cloudFont = resolveCloudFont();
       const layout = new CloudLayout()
         .size([CANVAS_WIDTH, CANVAS_HEIGHT])
         .overflow(false)
@@ -115,7 +124,7 @@ export function WordCloud({ terms }: WordCloudProps) {
 
         const sprite = layout.getSprite(term.label, {
           datum: { term, fontWeight },
-          font: CLOUD_FONT,
+          font: cloudFont,
           fontSize,
           fontWeight,
           rotate: 0,
@@ -181,7 +190,7 @@ export function WordCloud({ terms }: WordCloudProps) {
                   onMouseEnter={() => setHoveredId(term.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   style={{
-                    fontFamily: CLOUD_FONT,
+                    fontFamily: CLOUD_FONT_CSS,
                     fontSize: `${word.size}px`,
                     fontWeight,
                     fill,

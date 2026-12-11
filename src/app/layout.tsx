@@ -1,9 +1,32 @@
 import type { Metadata } from "next";
+import { Amarante, Cormorant_Garamond, Syne_Mono } from "next/font/google";
 import Link from "next/link";
 import Script from "next/script";
 import { IntroRouteGuard } from "@/components/layout/IntroRouteGuard";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import "@/assets/globals.css";
+
+const amarante = Amarante({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-amarante",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const syneMono = Syne_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-syne-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +56,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${amarante.variable} ${cormorantGaramond.variable} ${syneMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}

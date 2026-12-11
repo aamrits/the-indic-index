@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import matter from "gray-matter";
 import type { TermCategory } from "@/data/terms";
 
@@ -190,7 +191,7 @@ async function listMarkdownFiles(): Promise<string[]> {
     .map((entry) => path.join(CONTENT_DIR, entry));
 }
 
-export async function getAllArticles(): Promise<ArticleMetadata[]> {
+export const getAllArticles = cache(async (): Promise<ArticleMetadata[]> => {
   const files = await listMarkdownFiles();
   const seenSlugs = new Set<string>();
   const articles: ArticleMetadata[] = [];
@@ -210,23 +211,25 @@ export async function getAllArticles(): Promise<ArticleMetadata[]> {
   }
 
   return articles;
-}
+});
 
-export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  if (!VALID_SLUG.test(slug)) {
-    return null;
-  }
+export const getArticleBySlug = cache(
+  async (slug: string): Promise<Article | null> => {
+    if (!VALID_SLUG.test(slug)) {
+      return null;
+    }
 
-  const files = await listMarkdownFiles();
-  const matchedPath = files.find(
-    (filePath) => path.basename(filePath, ".md") === slug,
-  );
+    const files = await listMarkdownFiles();
+    const matchedPath = files.find(
+      (filePath) => path.basename(filePath, ".md") === slug,
+    );
 
-  if (!matchedPath) {
-    return null;
-  }
+    if (!matchedPath) {
+      return null;
+    }
 
-  const rawFile = await fs.readFile(matchedPath, "utf8");
-  const relativeName = path.relative(CONTENT_DIR, matchedPath);
-  return parseArticleFile(rawFile, relativeName);
-}
+    const rawFile = await fs.readFile(matchedPath, "utf8");
+    const relativeName = path.relative(CONTENT_DIR, matchedPath);
+    return parseArticleFile(rawFile, relativeName);
+  },
+);
