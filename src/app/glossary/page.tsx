@@ -14,7 +14,7 @@ export default async function GlossaryPage() {
   return (
     <section className="mx-auto w-full max-w-6xl py-4">
       <header className="mb-8 border-b border-[var(--border)] pb-6">
-        <p className="font-mono-accent mb-2 text-xs uppercase tracking-widest text-[var(--accent)]">
+        <p className="font-mono-accent mb-2 text-sm uppercase tracking-widest text-[var(--accent)]">
           Index · {entries.length} Terms
         </p>
         <h1 className="font-display text-4xl tracking-wide text-[var(--foreground)] uppercase sm:text-5xl">

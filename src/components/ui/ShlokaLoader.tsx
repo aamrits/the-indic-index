@@ -56,7 +56,11 @@ function NeonCursor() {
   );
 }
 
-export function ShlokaLoader() {
+interface ShlokaLoaderProps {
+  onDismiss?: () => void;
+}
+
+export function ShlokaLoader({ onDismiss }: ShlokaLoaderProps) {
   const devGraphemes = useMemo(() => splitGraphemes(DEVANAGARI_LINES), []);
   const totalCount = devGraphemes.length;
 
@@ -68,7 +72,8 @@ export function ShlokaLoader() {
   const dismiss = useCallback(() => {
     markIntroHandled();
     setPhase("fading");
-  }, []);
+    onDismiss?.();
+  }, [onDismiss]);
 
   // Type Devanagari shloka character by character, then remain visible for reading
   useEffect(() => {
@@ -155,7 +160,7 @@ export function ShlokaLoader() {
         <button
           type="button"
           onClick={dismiss}
-          className="font-mono-accent mt-10 cursor-pointer rounded-full border border-[var(--border)] px-5 py-2 text-xs uppercase tracking-widest text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--foreground)]"
+          className="font-mono-accent mt-10 cursor-pointer rounded-full border border-[var(--accent)] px-5 py-2 text-sm uppercase tracking-widest text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
         >
           Home Page →
         </button>

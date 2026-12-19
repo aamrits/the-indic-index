@@ -12,6 +12,7 @@ import {
 
 interface WordCloudProps {
   terms: CuratedTerm[];
+  ready?: boolean;
 }
 
 interface TermDatum {
@@ -67,7 +68,7 @@ function getIsDesktopViewport(): boolean {
   return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
 }
 
-export function WordCloud({ terms }: WordCloudProps) {
+export function WordCloud({ terms, ready = true }: WordCloudProps) {
   const router = useRouter();
   const isDesktop = useSyncExternalStore(
     subscribeDesktopViewport,
@@ -165,8 +166,12 @@ export function WordCloud({ terms }: WordCloudProps) {
           aria-label="Interactive word cloud of Indic personalities, texts, and concepts"
           className="h-full max-h-full w-full select-none overflow-visible"
         >
-          <g transform={`translate(${CANVAS_WIDTH / 2}, ${CANVAS_HEIGHT / 2})`}>
-            {placedWords.map((word) => {
+          <g
+            key={terms.length}
+            transform={`translate(${CANVAS_WIDTH / 2}, ${CANVAS_HEIGHT / 2})`}
+          >
+            {ready &&
+              placedWords.map((word, index) => {
               const { term, fontWeight } = word.datum;
               const isHovered = hoveredId === term.id;
               const isDimmed = hoveredId !== null && !isHovered;
@@ -179,6 +184,7 @@ export function WordCloud({ terms }: WordCloudProps) {
                   tabIndex={0}
                   textAnchor="middle"
                   dominantBaseline="central"
+                  className="cloud-word-enter"
                   transform={`translate(${word.x}, ${word.y}) rotate(${word.rotate})`}
                   onClick={() => router.push(`/${term.id}`)}
                   onKeyDown={(e) => {
@@ -196,6 +202,7 @@ export function WordCloud({ terms }: WordCloudProps) {
                     fill,
                     opacity: isDimmed ? 0.28 : 1,
                     cursor: "pointer",
+                    animationDelay: `${index * 50}ms`,
                     transition:
                       "opacity 240ms ease, fill 250ms ease, filter 240ms ease",
                     filter: isHovered

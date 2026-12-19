@@ -6,6 +6,7 @@ import type { FilterOption } from "@/components/ui/CategoryFilter";
 import { DesktopLayout } from "@/components/ui/DesktopLayout";
 import { MobileLayout } from "@/components/ui/MobileLayout";
 import { ShlokaLoader } from "@/components/ui/ShlokaLoader";
+import { isIntroHandled } from "@/lib/intro-state";
 
 export interface EnrichedTerm extends CuratedTerm {
   description?: string;
@@ -17,6 +18,7 @@ interface HomeExplorerProps {
 
 export function HomeExplorer({ terms }: HomeExplorerProps) {
   const [filter, setFilter] = useState<FilterOption>("all");
+  const [introDone, setIntroDone] = useState(() => isIntroHandled());
 
   const filteredTerms = useMemo(() => {
     if (filter === "all") return terms;
@@ -25,7 +27,7 @@ export function HomeExplorer({ terms }: HomeExplorerProps) {
 
   return (
     <>
-      <ShlokaLoader />
+      <ShlokaLoader onDismiss={() => setIntroDone(true)} />
 
       <div className="flex w-full flex-1 flex-col md:hidden">
         <MobileLayout
@@ -40,6 +42,7 @@ export function HomeExplorer({ terms }: HomeExplorerProps) {
           terms={filteredTerms}
           filter={filter}
           onFilterChange={setFilter}
+          ready={introDone}
         />
       </div>
     </>

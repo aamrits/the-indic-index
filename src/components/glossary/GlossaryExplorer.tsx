@@ -31,9 +31,9 @@ export function GlossaryExplorer({ entries }: GlossaryExplorerProps) {
 
   return (
     <>
-      {/* Mobile-only search bar */}
-      <div className="mb-6 md:hidden">
-        <div className="relative">
+      {/* Search bar (Glossary page only) */}
+      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full">
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
@@ -73,7 +73,7 @@ export function GlossaryExplorer({ entries }: GlossaryExplorerProps) {
               key={entry.term}
               className="mb-6 flex break-inside-avoid items-start gap-3"
             >
-              <span className="font-mono-accent w-7 shrink-0 pt-0.5 text-right text-xs text-[var(--muted)] tabular-nums">
+              <span className="font-mono-accent w-7 shrink-0 pt-0.5 text-right text-sm text-[var(--muted)] tabular-nums">
                 {index + 1}
               </span>
               <div className="min-w-0 flex-1">

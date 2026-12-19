@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { metadata, content } = article;
 
   return (
-    <article className="mx-auto w-full max-w-[68ch] py-2">
+    <article className="mx-auto w-full max-w-[72ch] py-2">
       <div className="mb-8">
         <Link
           href="/"
